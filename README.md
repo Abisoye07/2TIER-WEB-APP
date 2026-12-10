@@ -2,8 +2,11 @@
 Highly available 2-tier AWS web application with ALB, private EC2 instances, private RDS MySQL, S3 Gateway Endpoint, and chained security groups.
 # Highly Available Two-Tier AWS Web Application
 
+
 ## Overview
 A fault-tolerant two-tier web application architecture deployed in AWS across two Availability Zones (`us-east-1a` and `us-east-1b`). It separates internet-facing traffic routing from private application servers and an isolated relational database while avoiding hardcoded AWS credentials.
+
+<img width="910" height="345" alt="2TIER-HA WEB APP" src="https://github.com/user-attachments/assets/4aad0656-2b42-49b2-bbff-f382a48c7fd5" />
 
 
 [Architecture Diagram](architecture/two-tier-ha-architecture.png)
@@ -15,9 +18,9 @@ A fault-tolerant two-tier web application architecture deployed in AWS across tw
 - **Database Tier:** Amazon RDS MySQL (`twotier-mysql-db`, `db.t3.micro`) placed in a private DB subnet group with **Public access: No**.
 - **Storage & Private AWS Access:** Private S3 bucket accessed via an EC2 IAM role (`AmazonS3ReadOnlyAccess` and `AmazonSSMManagedInstanceCore`) and an S3 Gateway Endpoint attached to the private route table.
 - **Security Groups (Chained):**
-  - `ALB-SG`: Allows HTTP (`Port 80`) from `0.0.0.0/0`.
-  - `WebServer-SG`: Allows HTTP (`Port 80`) only from `ALB-SG`.
-  - `RDS-SG`: Allows MySQL (`Port 3306`) only from `WebServer-SG`.
+  - ALB-SG: Allows HTTP (Port 80) from `0.0.0.0/0`
+  - WebServer-SG: Allows HTTP (Port 80) only from ALB-SG.
+  - RDS-SG: Allows MySQL (Port 3306) only from WebServer-SG.
 
 ## Verification & Troubleshooting Notes
 - Verified that both private EC2 targets in the target group reported **Healthy**.
